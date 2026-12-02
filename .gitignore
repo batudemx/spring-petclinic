@@ -50,3 +50,4 @@ _site/
 ### JMeter ###
 jmeter.log
 *.jtl
+.env
