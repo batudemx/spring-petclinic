@@ -7,6 +7,8 @@ metadata:
     app: petclinic
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
   selector:
     matchLabels:
       app: petclinic
@@ -15,6 +17,10 @@ spec:
       labels:
         app: petclinic
     spec:
+      initContainers:
+      - name: init-mydb
+        image: postgres:17
+        command: ['sh', '-c', "until pg_isready -h db -p 5432; do echo db bekleniyor; sleep 2; done"]
       containers:
       - name: petclinic
         image: petclinic:0.0.1
@@ -31,5 +37,34 @@ spec:
               secretKeyRef:
                 name: db-secret
                 key: POSTGRES_PASSWORD
+
+        startupProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          failureThreshold: 30
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          periodSeconds: 10
+
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+
+
 
 
