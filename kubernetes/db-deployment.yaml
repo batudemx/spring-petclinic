@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: petclinic
+  labels:
+    app: db
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:17
+        ports:
+        - containerPort: 5432
+        envFrom:
+          - secretRef:
+              name: db-secret
+        volumeMounts:
+          - name: pgdata
+            mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        startupProbe:
+          tcpSocket:
+            port: 5432
+          periodSeconds: 10
+          failureThreshold: 30
+
+        livenessProbe:
+          tcpSocket:
+            port: 5432
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+
+        readinessProbe:
+          tcpSocket:
+            port: 5432
+          periodSeconds: 5 
+            
+      volumes:
+        - name: pgdata
+          persistentVolumeClaim:
+            claimName: db-pvc
+      

@@ -52,3 +52,5 @@ jmeter.log
 *.jtl
 ### env ###
 .env
+###secret###
+secret.yaml
