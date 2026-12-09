@@ -2,11 +2,11 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-wildcard-host
-  namespace: petclinic
+  namespace: {{ .Release.Namespace }}
 spec:
   ingressClassName: nginx
   rules:
-  - host: petclinic.deneme
+  - host: {{.Values.ingress.host}}
     http:
       paths:
       - pathType: Prefix

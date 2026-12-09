@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: db
-  namespace: petclinic
+  namespace: {{ .Release.Namespace}}
   labels:
     app: db
 spec:
@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: postgres
-        image: postgres:17
+        image: {{.Values.postgres.image}}
         ports:
         - containerPort: 5432
         envFrom:

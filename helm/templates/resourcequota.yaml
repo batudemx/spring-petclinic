@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ResourceQuota
 metadata:
   name: object-counts
-  namespace: petclinic
+  namespace: {{ .Release.Namespace}}
 spec:
   hard:
     pods: "15"

@@ -1,0 +1,9 @@
+app:
+  image: petclinic:0.0.1
+  replicas: 1
+ingress:
+  host: petclinic.deneme
+postgres:
+  image: postgres:17
+  storage: 1Gi
+  database: petclinic
