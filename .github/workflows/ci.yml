@@ -70,7 +70,8 @@ jobs:
         run: |
           helm upgrade --install petclinic ./helm \
             -n petclinic \
-            --set app.image=${{vars.IMAGE_NAME}}
+            --set app.image=${{vars.IMAGE_NAME}} \
+            --wait --timeout 5m
       - name: deploy test
         run: |
           sleep 60
