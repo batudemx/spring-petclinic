@@ -65,7 +65,7 @@ jobs:
             --from-literal=POSTGRES_USER=petclinic \
             --from-literal=POSTGRES_PASSWORD=${{secrets.DB_PASSWORD}} \
             --from-literal=POSTGRES_DB=petclinic
-      - name: ingress controller podunu bekle:
+      - name: ingress controller podunu bekle
         run: | 
           kubectl rollout status deployment/ingress-nginx-controller \
             -n ingress-nginx --timeout=150s
