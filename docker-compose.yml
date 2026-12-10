@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:17
     environment:
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-petclinic}
+      - POSTGRES_USER=${POSTGRES_USER:-petclinic }
+      - POSTGRES_DB=${POSTGRES_DB:-petclinic}
     volumes:
       - dbvolume:/var/lib/postgresql/data
     healthcheck:
