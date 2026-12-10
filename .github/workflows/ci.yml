@@ -1,0 +1,35 @@
+name: CI pipeline
+on: 
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7.0.1
+
+      - name: JDK 
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: test
+        run: ./mvnw -B verify
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{vars.IMAGE_NAME}}
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7.0.1
+      - name: build image
+        run: docker build -t "$IMAGE" .
+      - name: image push
+        run: docker push "$IMAGE"
