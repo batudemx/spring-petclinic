@@ -41,3 +41,40 @@ jobs:
 
       - name: image push
         run: docker push "$IMAGE"
+  deploy:
+    needs: docker
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v7.0.1
+
+      - name: minikube
+        uses: medyagh/setup-minikube@latest
+        with:
+          driver: docker
+          cpus: 4
+          memory: 4000
+          addons: ingress
+
+      - name: namespace olsutur
+        run: kubectl create namespace petclinic
+
+      - name: secret olustur ## helm template da secret.yaml'i eklemedik. bu yuzden burada olusturuyorum
+        run: |
+          kubectl create secret generic db-secret -n petclinic \
+            --from-literal=POSTGRES_USER=petclinic \
+            --from-literal=POSTGRES_PASSWORD=${{secrets.DB_PASSWORD}} \
+            --from-literal=POSTGRES_DB=petclinic
+
+      - name: helm
+        run: |
+          helm upgrade --install petclinic ./helm \
+            -n petclinic \
+            --set app.image=${{vars.IMAGE_NAME}}
+      - name: deploy test
+        run: |
+          sleep 60
+           curl --fail -H "Host: petclinic.deneme" http://$(minikube ip)
+      
+            
+          
