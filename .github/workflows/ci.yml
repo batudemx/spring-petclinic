@@ -78,7 +78,7 @@ jobs:
       - name: pod status
         if: failure()
         run: | 
-          kubcetl get pods -n petclinic
+          kubectl get pods -n petclinic
           kubectl describe pods -n petclinic
 
       
