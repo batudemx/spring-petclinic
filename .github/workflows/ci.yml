@@ -63,7 +63,7 @@ jobs:
         run: |
           kubectl create secret generic db-secret -n petclinic \
             --from-literal=POSTGRES_USER=petclinic \
-            --from-literal=POSTGRES_PASSWORD=${{secrets.POSTGRESS_PASSWORD}} \
+            --from-literal=POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}} \
             --from-literal=POSTGRES_DB=petclinic
       - name: ingress controller podunu bekle
         run: | 
