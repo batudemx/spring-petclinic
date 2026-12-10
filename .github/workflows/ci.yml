@@ -75,6 +75,12 @@ jobs:
         run: |
           sleep 60
            curl --fail -H "Host: petclinic.deneme" http://$(minikube ip)
+      - name: pod status
+        if: failure()
+        run: | 
+        kubcetl get pods -n petclinic
+        kubectl describe pods -n petclinic
+
       
             
           
